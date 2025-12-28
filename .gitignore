@@ -1,0 +1,47 @@
+# Car Rental Management System - Git Ignore
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Environment and config files (if sensitive)
+# app/config/config.local.php
+
+# Uploaded files
+public/assets/images/uploads/*
+!public/assets/images/uploads/.gitkeep
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Cache
+cache/
+*.cache
+
+# Database dumps (except schema)
+*.sql
+!database/schema.sql
+!database/seed_data.sql
+
+# Composer (if used)
+vendor/
+composer.lock
+
+# Node modules (if used)
+node_modules/
+package-lock.json
+
+# OS files
+Thumbs.db
+desktop.ini
+
