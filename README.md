@@ -8,7 +8,7 @@ An academic application for browsing vehicles, requesting reservations and handl
 
 PHP 8, PDO MySQL, MySQL 8, HTML/CSS, JavaScript and Bootstrap. Browser requests enter through `public/`. PHP entry points call helpers and authentication code in `app/core/` and vehicle, reservation and contract services in `app/services/`. Templates live in `views/`. The schema and optional sample data live in `database/`.
 
-## Local setup after the configuration fix
+## Local setup
 
 Use PHP 8 with the PDO MySQL extension and MySQL 8. From the repository root, import the schema into a disposable local MySQL instance. The schema creates and selects `car_rental`. The second import is optional sample data.
 
@@ -18,14 +18,14 @@ mysql -u <local-db-user> -p < database/schema.sql
 mysql -u <local-db-user> -p < database/seed_data.sql
 ```
 
-Set the local DB host, port, database and credentials in `app/config/config.php`. The checked-in configuration needs a correction before these steps can be treated as a clean quick start. `ROOT_PATH` should resolve to the repository root, two levels above the config directory. Set `BASE_URL` to `http://127.0.0.1:8000`, then launch locally:
+Set `DB_USER` and `DB_PASS` in your shell for a least-privilege local database account. Optional environment variables are `DB_HOST` (defaults to `127.0.0.1`), `DB_PORT` (`3306`), `DB_NAME` (`car_rental`) and `APP_BASE_URL` (`http://127.0.0.1:8000`). Use test data only. Then launch locally:
 
 
 ```bash
 php -S 127.0.0.1:8000 -t public
 ```
 
-Open [127.0.0.1:8000](http://127.0.0.1:8000). Keep the application local until the diagnostic endpoint, demo accounts and configuration are reviewed. Setup was checked statically. PHP/MySQL execution and a screenshot are pending.
+Open [127.0.0.1:8000](http://127.0.0.1:8000). The development server is for loopback use. Keep seeded demo accounts and data out of hosted environments. Setup was checked statically. PHP/MySQL execution and a screenshot are pending.
 
 ## Contribution and provenance
 
